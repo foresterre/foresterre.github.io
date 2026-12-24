@@ -130,20 +130,19 @@ async function main() {
     return;
   }
 
-  const status = page.querySelector(".projects-status");
   const user = page.dataset.githubUser.toLowerCase();
   const keyOf = (card) => card.dataset.repo.toLowerCase();
   const wanted = new Set(cards.map(keyOf));
 
   let result = readCache(wanted);
   if (!result) {
-    status.textContent = "Fetching repo details from GitHub...";
+    console.info("[blauwdruk] Fetching repo details from GitHub");
     try {
       result = { fetchedAt: new Date(), repos: await fetchRepos(user, wanted) };
       writeCache(result.fetchedAt, result.repos);
-      status.textContent = "";
+      console.info("[blauwdruk] Fetched repo details from GitHub");
     } catch (error) {
-      status.textContent = describeError(error);
+      console.warn(`[blauwdruk] ${describeError(error)}`);
       return;
     }
   }

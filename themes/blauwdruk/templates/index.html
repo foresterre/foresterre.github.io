@@ -39,4 +39,17 @@
   <span><a href="{{ blog.permalink | safe }}">View all {{ all_count }} post{{ all_count | pluralize }}</a></span>
 </nav>
 {% endif %}
+{%- set logs = config.extra.blauwdruk.logs | default(value=[]) %}
+{%- if logs %}
+<p class="home-logs">
+  <span aria-hidden="true">//</span>
+  <span class="leader" aria-hidden="true"></span>
+  <span>
+    {%- for path in logs %}
+    {%- set log = get_section(path=path) %}
+    {%- if not loop.first %} · {% endif %}<a href="{{ log.permalink | safe }}">{{ log.title }}</a>
+    {%- endfor %}
+  </span>
+</p>
+{%- endif %}
 {% endblock content %}

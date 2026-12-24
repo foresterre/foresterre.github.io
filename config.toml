@@ -84,6 +84,8 @@ menu = [
 
 github_username = "foresterre"
 
+logs = ["films/_index.md", "books/_index.md"]
+
 active_projects = [
     { name = "cargo-msrv", featured = true },
     { name = "rust-releases", featured = true },

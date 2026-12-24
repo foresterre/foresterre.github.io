@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1 class="page-title">{{ section.title }}</h1>
+{% if section.content %}<div class="intro prose">{{ section.content | safe }}</div>{% endif %}
+{%- set entries_by_year = section.extra.log | default(value=[]) | group_by(attribute="year") %}
+{%- for year in entries_by_year | keys | sort | reverse %}
+<h2 class="archive-year">{{ year }}</h2>
+<ul class="archive log">
+  {%- for entry in entries_by_year[year] %}
+  <li>
+    {%- if entry.url %}
+    <a href="{{ entry.url | safe }}">{{ entry.name }}</a>
+    {%- else %}
+    <span class="name">{{ entry.name }}</span>
+    {%- endif %}
+    {%- if entry.rating %}
+    <span class="rating" role="img" aria-label="{{ entry.rating }} out of 5 stars">
+      {%- for i in range(end=entry.rating) %}★{% endfor %}
+      {%- if entry.rating < 5 %}<span class="off">{% for i in range(end=5 - entry.rating) %}☆{% endfor %}</span>{% endif -%}
+    </span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+{% endblock content %}

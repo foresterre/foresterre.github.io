@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 {% if config.description %}<meta name="description" content="{{ config.description }}">{% endif %}
+{% if (section is defined and section.extra.unlisted) or (page is defined and page.extra.unlisted) %}<meta name="robots" content="noindex">{% endif %}
 <script>
   // Runs before the first paint, so a remembered theme does not flash the system theme first
   const THEME_KEY = "foresterre:blauwdruk:theme";
