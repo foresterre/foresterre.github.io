@@ -79,7 +79,7 @@ menu = [
     { name = "Index", url = "/" },
     { name = "Writing", url = "/posts/" },
     { name = "Projects", url = "/projects/" },
-    { name = "GitHub⤴", url = "https://github.com/foresterre" },
+    { name = "GitHub", url = "https://github.com/foresterre", icon = "github" },
 ]
 
 github_username = "foresterre"
@@ -135,6 +135,7 @@ fun_projects = [
     { name = "advent-of-code-2023"},
     { name = "advent-of-code-2024"},
     { name = "advent-of-code-2025"},
+    { name = "advent-of-code-2026"},
     { name = "linearsort" },
     { name = "reading-list" },
     { name = "random_challenges" },

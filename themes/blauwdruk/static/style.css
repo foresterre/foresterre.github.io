@@ -130,44 +130,78 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   justify-content: space-between;
-  align-items: center;
-  padding-bottom: 0.75rem;
-  border-bottom: 3px double var(--line);
+  align-items: baseline;
   margin-bottom: 2.25rem;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .titlebar .site-name {
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 1.1em;
+  font-weight: 800;
+  padding: 0.15em 0.5em;
+  color: var(--paper);
+  background: var(--blue);
   text-decoration: none;
 }
 
-.titlebar .site-name:hover {
-  color: var(--blue-deep);
-}
-
-.titlebar-start {
+.titlebar-end {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 2.5rem;
 }
 
 .titlebar nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.titlebar .nav-icon svg {
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  fill: currentColor;
+}
+
+@media (max-width: 48rem) {
+  .titlebar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name switch"
+      "nav switch";
+    align-items: center;
+    row-gap: 1rem;
+  }
+
+  .titlebar-end {
+    display: contents;
+  }
+
+  .titlebar .site-name {
+    grid-area: name;
+    justify-self: start;
+  }
+
+  .titlebar nav {
+    grid-area: nav;
+  }
+
+  .theme-switch {
+    grid-area: switch;
+  }
 }
 
 .theme-switch {
-  --dot: 0.8rem;
   position: relative;
   flex: none;
-  width: 2.5rem;
-  aspect-ratio: 44 / 40;
-  margin: -0.5rem 0;
+  width: 3rem;
+  aspect-ratio: 48 / 24;
+  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -183,23 +217,33 @@ a:hover {
   overflow: visible;
 }
 
-.theme-switch .edge {
+.theme-switch .housing {
   stroke: var(--blue);
 }
 
+.theme-switch .slot,
+.theme-switch .centerline,
 .theme-switch .construction {
   stroke: var(--line);
-  stroke-dasharray: 2 2;
+}
+
+.theme-switch .centerline,
+.theme-switch .construction,
+.theme-switch .knob path {
+  stroke-width: 0.8;
+}
+
+.theme-switch .centerline {
+  stroke-dasharray: 4 1.5 1 1.5;
+}
+
+.theme-switch .construction {
+  stroke-dasharray: 1.5 1.5;
 }
 
 .theme-switch .glyph {
   color: color-mix(in srgb, var(--muted) 60%, var(--paper));
   transition: color 300ms ease;
-}
-
-.theme-switch .knockout {
-  fill: var(--paper);
-  stroke: none;
 }
 
 .theme-switch:has([value="system"]:checked) .glyph.system,
@@ -214,47 +258,43 @@ a:hover {
   color: var(--blue-deep);
 }
 
-.theme-switch .indicator {
-  stroke: var(--accent);
+.theme-switch .knob {
+  fill: var(--paper);
+  stroke: var(--blue);
   transition: translate 300ms ease-in-out;
 }
 
-.theme-switch:has([value="light"]:checked) .indicator {
-  /* ugh, how would I do this without raw pixel values, in css? */
-  translate: -15px 26px;
+.theme-switch:has([value="light"]:checked) .knob {
+  translate: -12px 0;
 }
 
-.theme-switch:has([value="dark"]:checked) .indicator {
-  translate: 15px 26px;
+.theme-switch:has([value="dark"]:checked) .knob {
+  translate: 12px 0;
 }
 
 .theme-switch input {
   appearance: none;
   position: absolute;
-  left: calc(100% * var(--x) / 44 - var(--dot) / 2);
-  top: calc(100% * var(--y) / 40 - var(--dot) / 2);
-  width: var(--dot);
-  height: var(--dot);
+  top: 0;
+  left: calc(100% * (var(--x) - 6) / 48);
+  width: 25%;
+  height: 100%;
   margin: 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   cursor: pointer;
 }
 
-.theme-switch input[value="system"] {
-  --x: 22;
-  --y: 7;
+.theme-switch input[value="light"] {
+  --x: 12;
 }
 
-.theme-switch input[value="light"] {
-  --x: 7;
-  --y: 33;
+.theme-switch input[value="system"] {
+  --x: 24;
 }
 
 .theme-switch input[value="dark"] {
-  --x: 37;
-  --y: 33;
+  --x: 36;
 }
 
 .visually-hidden {
@@ -267,6 +307,7 @@ a:hover {
 }
 
 .titlebar nav a {
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -751,9 +792,9 @@ a.plot-card:hover {
 .ridgeline {
   --shape: url("./img/ridgeline.svg");
   mask-mode: luminance;
-  width: 100%;
+  width: calc(100% * 560 / 520);
   aspect-ratio: 560 / 160;
-  margin: 0.9rem auto 0;
+  margin: -0.5rem calc(-100% * 20 / 520) 0;
 }
 
 .projects-heading,
