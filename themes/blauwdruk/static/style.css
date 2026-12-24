@@ -221,7 +221,6 @@ a:hover {
   stroke: var(--blue);
 }
 
-.theme-switch .slot,
 .theme-switch .centerline,
 .theme-switch .construction {
   stroke: var(--line);
@@ -231,10 +230,6 @@ a:hover {
 .theme-switch .construction,
 .theme-switch .knob path {
   stroke-width: 0.8;
-}
-
-.theme-switch .centerline {
-  stroke-dasharray: 4 1.5 1 1.5;
 }
 
 .theme-switch .construction {
@@ -262,6 +257,10 @@ a:hover {
   fill: var(--paper);
   stroke: var(--blue);
   transition: translate 300ms ease-in-out;
+}
+
+.theme-switch .knob .window {
+  fill: none;
 }
 
 .theme-switch:has([value="light"]:checked) .knob {
