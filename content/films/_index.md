@@ -139,6 +139,6 @@ log = [
     { year = 2023, name = "The Fabelmans" },
     { year = 2023, name = "Triangle of sadness" },
     { year = 2023, name = "The Room" },
-    { year = 2023, name = "De acht bergen (Le Otto Montagne)" },
+    { year = 2023, name = "Le Otto Montagne", rating = 5 },
 ]
 +++
